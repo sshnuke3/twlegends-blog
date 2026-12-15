@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TW Legends — AI × FDE 技术博客</title>
-<meta name="description" content="关于 AI 工程与 FDE（Forward Deployed Engineering，前线部署工程）的技术博客。">
+<meta name="description" content="关于 AI 工程、FDE（前线部署工程）与 DevOps 的技术博客。">
 <style>
 :root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--card:#161b22;--border:#30363d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
 h1{font-size:32px;margin:0 0 8px}
-.tagline{color:var(--muted);margin:0 0 40px}
+.tagline{color:var(--muted);margin:0 0 32px}
+.year{font-size:22px;margin:36px 0 16px;color:var(--accent)}
 .post{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:16px}
-.post h2{margin:0 0 6px;font-size:20px}
-.post h2 a{color:var(--fg);text-decoration:none}
-.post h2 a:hover{color:var(--accent)}
+.post h3{margin:0 0 6px;font-size:19px}
+.post h3 a{color:var(--fg);text-decoration:none}
+.post h3 a:hover{color:var(--accent)}
 .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
 .post p{margin:0;color:#c9d1d9}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
@@ -24,15 +25,131 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <body>
 <main>
 <h1>TW Legends</h1>
-<p class="tagline">AI × FDE 技术博客 — 把模型送进真实业务现场的工程笔记。</p>
-
+<p class="tagline">AI × FDE 技术博客 — 把模型送进真实业务现场的工程笔记。2025 年写 K8s、GitLab Pipeline 与 DevOps，2026 年写 Vibe Coding 与 FDE。</p>
+<h2 class="year">2026</h2>
 <article class="post">
-<h2><a href="posts/hello-fde.html">你好，FDE：为什么 AI 落地需要“前线部署工程师”</a></h2>
+<h3><a href="posts/hello-fde.html">你好，FDE：为什么 AI 落地需要“前线部署工程师”</a></h3>
 <div class="meta">2026-12-16 · FDE</div>
 <p>模型能力不是瓶颈，瓶颈在最后一公里：数据、流程、权限、组织。FDE 是把这两端焊在一起的人。</p>
 </article>
+<article class="post">
+<h3><a href="posts/ai-engineering-2026.html">2026 年的 AI 工程：瓶颈全面转移</a></h3>
+<div class="meta">2026-11-17 · AI 工程</div>
+<p>写代码的成本塌了，验证、部署、反馈成了新瓶颈。工程体系的重心正在重排。</p>
+</article>
+<article class="post">
+<h3><a href="posts/fde-metrics.html">FDE 的工作怎么衡量：别用工时，用结果</a></h3>
+<div class="meta">2026-10-20 · FDE</div>
+<p>按人天计费的 FDE 已经输了。正确的度量是业务指标、采用率和产品反馈质量。</p>
+</article>
+<article class="post">
+<h3><a href="posts/vibe-coding-legacy.html">用 AI 啃遗留系统：先建地图，再动刀</a></h3>
+<div class="meta">2026-09-15 · Vibe Coding</div>
+<p>十年的老代码没人敢动。AI 的价值不是重写它，是先帮你把地图画出来。</p>
+</article>
+<article class="post">
+<h3><a href="posts/fde-ai-agent-deploy.html">把 Agent 部署进企业：FDE 视角的五道坎</a></h3>
+<div class="meta">2026-08-18 · FDE</div>
+<p>Demo 里的 Agent 无所不能，进了企业现场五道坎排队等着：数据、权限、评测、成本、责任。</p>
+</article>
+<article class="post">
+<h3><a href="posts/vibe-coding-eval.html">给 AI 编程助手做评测：别凭感觉选工具</a></h3>
+<div class="meta">2026-07-21 · Vibe Coding</div>
+<p>各家助手都说自己最强。拿自己仓库的真实任务做评测集，跑一周就有答案。</p>
+</article>
+<article class="post">
+<h3><a href="posts/fde-vs-product.html">定制还是产品化：FDE 的永恒张力</a></h3>
+<div class="meta">2026-06-16 · FDE</div>
+<p>每个客户都想要定制，每个公司都想卖产品。FDE 站在张力正中间，判断力就是饭碗。</p>
+</article>
+<article class="post">
+<h3><a href="posts/vibe-coding-code-review.html">AI 写的代码怎么评审：从逐行看 to 看边界</a></h3>
+<div class="meta">2026-05-19 · Vibe Coding</div>
+<p>PR 数量翻三倍，逐行评审必然崩溃。评审的重心要从实现细节移到接口、数据和失败模式。</p>
+</article>
+<article class="post">
+<h3><a href="posts/fde-first-30-days.html">FDE 进场头 30 天：别急着写代码</a></h3>
+<div class="meta">2026-04-14 · FDE</div>
+<p>新客户、新现场，最容易犯的错是第一周就开始搭系统。头一个月真正的产出是信任和问题定义。</p>
+</article>
+<article class="post">
+<h3><a href="posts/vibe-coding-agents.html">从补全到 Agent：AI 编程的三种形态</a></h3>
+<div class="meta">2026-03-17 · Vibe Coding</div>
+<p>补全、对话、Agent 自主执行——三种形态的适用边界完全不同，混用是效率杀手。</p>
+</article>
+<article class="post">
+<h3><a href="posts/fde-role.html">FDE 是什么：前线部署工程师的完整画像</a></h3>
+<div class="meta">2026-02-17 · FDE</div>
+<p>Palantir 跑了十几年的角色，在 AI 时代成了所有企业级 AI 团队的标配。一文讲清它和售前、实施、驻场开发的区别。</p>
+</article>
+<article class="post">
+<h3><a href="posts/vibe-coding-reality.html">Vibe Coding 一年：爽是真爽，坑也是真坑</a></h3>
+<div class="meta">2026-01-20 · Vibe Coding</div>
+<p>用自然语言写代码从玩具变成了生产力，但“能跑”和“能维护”之间隔着整个工程体系。</p>
+</article>
+<h2 class="year">2025</h2>
+<article class="post">
+<h3><a href="posts/devops-2025-review.html">2025 年 DevOps 复盘：AI 开始改写流水线</a></h3>
+<div class="meta">2025-12-16 · DevOps</div>
+<p>这一年最大的变量不是某个工具，是 AI 编程助手进入了每个开发者的编辑器。流水线要为它重新设计。</p>
+</article>
+<article class="post">
+<h3><a href="posts/k8s-upgrade.html">K8s 集群升级不翻车：版本偏差与废弃 API</a></h3>
+<div class="meta">2025-11-18 · Kubernetes</div>
+<p>一年三个小版本，拖着不升就是攒雷。升级前先扫废弃 API，再谈滚动策略。</p>
+</article>
+<article class="post">
+<h3><a href="posts/devops-platform-engineering.html">平台工程：DevOps 的下一站是内部开发者平台</a></h3>
+<div class="meta">2025-10-21 · DevOps</div>
+<p>让每个团队自己写 YAML 不是赋能，是甩锅。IDP 的核心是把最佳实践做成产品。</p>
+</article>
+<article class="post">
+<h3><a href="posts/gitlab-pipeline-security.html">GitLab Pipeline 安全：从密钥到供应链</a></h3>
+<div class="meta">2025-09-16 · GitLab CI</div>
+<p>CI 里跑着生产密钥和发布权限，是攻击者眼里的金矿。五条基线检查清单。</p>
+</article>
+<article class="post">
+<h3><a href="posts/k8s-hpa-vpa.html">HPA 和 VPA 能一起用吗？能，但要分工</a></h3>
+<div class="meta">2025-08-19 · Kubernetes</div>
+<p>一个管副本数，一个管单 Pod 资源。冲突点在内存指标，分开指标维度就能共存。</p>
+</article>
+<article class="post">
+<h3><a href="posts/devops-observability.html">可观测性不是装个 Prometheus 就完事</a></h3>
+<div class="meta">2025-07-15 · DevOps</div>
+<p>指标、日志、链路三件套装齐了，故障时还是抓瞎。问题出在没有 SLO 和告警分级。</p>
+</article>
+<article class="post">
+<h3><a href="posts/gitlab-runner-k8s.html">在 K8s 上跑 GitLab Runner：弹性与隔离</a></h3>
+<div class="meta">2025-06-17 · GitLab CI</div>
+<p>Kubernetes executor 让每个 job 一个 Pod，干净但慢。镜像预拉取和缓存卷是提速关键。</p>
+</article>
+<article class="post">
+<h3><a href="posts/k8s-oomkill-debug.html">Pod 被 OOMKill 了，怎么查是谁的锅</a></h3>
+<div class="meta">2025-05-20 · Kubernetes</div>
+<p>exit code 137 只是结果。先分清是容器内存超限、节点内存压力，还是应用本身泄漏。</p>
+</article>
+<article class="post">
+<h3><a href="posts/devops-gitops-argocd.html">GitOps 落地：Argo CD 的三条军规</a></h3>
+<div class="meta">2025-04-08 · DevOps</div>
+<p>Git 是唯一事实源这句话人人会说，落地时全是细节。分享我们团队跑了一年多的三条规矩。</p>
+</article>
+<article class="post">
+<h3><a href="posts/k8s-ingress-vs-gateway.html">Ingress 还是 Gateway API？2025 年的选型结论</a></h3>
+<div class="meta">2025-03-11 · Kubernetes</div>
+<p>Ingress API 冻结多年，Gateway API 是官方继任者。新项目直接上 Gateway，老项目别急着迁。</p>
+</article>
+<article class="post">
+<h3><a href="posts/gitlab-pipeline-cache.html">GitLab Pipeline 提速：缓存与制品的正确姿势</a></h3>
+<div class="meta">2025-02-18 · GitLab CI</div>
+<p>流水线慢多半慢在重复下载依赖。cache 和 artifacts 不是一回事，用反了越跑越慢。</p>
+</article>
+<article class="post">
+<h3><a href="posts/k8s-resource-requests.html">K8s 资源 requests/limits 到底怎么设</a></h3>
+<div class="meta">2025-01-14 · Kubernetes</div>
+<p>设小了被 OOMKill，设大了调度不出去。先讲清 requests 是调度依据、limits 是天花板，再给一套可落地的基线方法。</p>
+</article>
 
-<footer>© 2026 TW Legends · www.twlegends.co</footer>
+<footer>© 2025–2026 TW Legends · www.twlegends.co</footer>
 </main>
 </body>
 </html>

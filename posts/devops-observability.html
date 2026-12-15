@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可观测性不是装个 Prometheus 就完事 — TW Legends</title>
+<meta name="description" content="指标、日志、链路三件套装齐了，故障时还是抓瞎。问题出在没有 SLO 和告警分级。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>可观测性不是装个 Prometheus 就完事</h1>
+<p class="meta">2025-07-15 · DevOps</p>
+<p>很多团队的可观测性是“采集全、告警乱”：几百个告警规则，半夜被叫醒一看是磁盘 80% 这种不痛不痒的。真正的分水岭是有没有 SLO——先定义用户能感知到的可用性和延迟目标，再用错误预算决定告警阈值，burn rate 告警比静态阈值靠谱得多。</p>
+<p>日志方面，结构化是底线：JSON 格式、统一字段（trace_id、service、level），不然日志系统就是个昂贵的文本垃圾场。链路追踪采样别全量，头部采样 10% + 错误全采，成本和信息量平衡得最好。</p>
+<p>最后一条经验：每个告警必须对应一个 runbook 链接。没有处置手册的告警，要么补手册，要么删告警。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

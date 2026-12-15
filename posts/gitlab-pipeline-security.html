@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab Pipeline 安全：从密钥到供应链 — TW Legends</title>
+<meta name="description" content="CI 里跑着生产密钥和发布权限，是攻击者眼里的金矿。五条基线检查清单。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>GitLab Pipeline 安全：从密钥到供应链</h1>
+<p class="meta">2025-09-16 · GitLab CI</p>
+<p>一，密钥管理：masked + protected 变量是底线，更进一步用 Vault 或云厂商 KMS 做短期凭证，CI 里不落长期密钥。protected 变量只在受保护分支可用，MR 流水线拿不到生产密钥。</p>
+<p>二，镜像供应链：构建产物签名（cosign）、SBOM 生成、漏洞扫描卡点（Trivy/Grype），扫描不过不许推生产仓库。三，Runner 隔离：共享 Runner 不跑不可信代码，fork 的 MR 流水线要人工批准。</p>
+<p>四，最小权限：部署用的 token 只给目标环境权限，K8s 侧用独立 SA + RBAC 收紧。五，审计：谁改了 .gitlab-ci.yml、谁手动触发了生产部署，全部留痕。CI 安全不是加个扫描 job 就完事，是整条链路的权限设计。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

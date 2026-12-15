@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 写的代码怎么评审：从逐行看 to 看边界 — TW Legends</title>
+<meta name="description" content="PR 数量翻三倍，逐行评审必然崩溃。评审的重心要从实现细节移到接口、数据和失败模式。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>AI 写的代码怎么评审：从逐行看 to 看边界</h1>
+<p class="meta">2026-05-19 · Vibe Coding</p>
+<p>AI 生成代码的特点是：语法完美、风格统一、局部逻辑自洽，但边界条件和系统级影响容易漏。逐行看这种代码性价比极低——你看不出问题，还耗光精力。</p>
+<p>有效的评审顺序：先看接口和数据模型变了什么（这是最难回滚的）；再看失败模式（超时、重试、幂等、部分失败时系统什么状态）；然后看测试是否真的覆盖了新行为（AI 写的测试经常和实现同源同错）；最后才抽查实现细节。</p>
+<p>配套的工程措施：把架构约束写成自动化检查（依赖方向、禁止的 API、复杂度上限），让机器守规矩，人只做判断。评审文化的转变是：从“挑错别字”到“守边界”。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab Pipeline 提速：缓存与制品的正确姿势 — TW Legends</title>
+<meta name="description" content="流水线慢多半慢在重复下载依赖。cache 和 artifacts 不是一回事，用反了越跑越慢。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>GitLab Pipeline 提速：缓存与制品的正确姿势</h1>
+<p class="meta">2025-02-18 · GitLab CI</p>
+<p>GitLab CI 里 cache 和 artifacts 经常被混用。cache 是跨流水线复用的“草稿纸”，比如 node_modules、.m2、pip 下载目录，命中率靠 key 策略；artifacts 是流水线内部 job 之间传递的“正式文件”，比如构建产物、测试报告，有过期时间、会占存储配额。</p>
+<p>key 的设计是关键：用 lockfile 的哈希做 key（files: [package-lock.json]），依赖不变就全命中；再加一个 fallback-keys 兜底，lockfile 变了也能先恢复旧缓存增量更新。policy 用 pull-push 只在主干，MR 流水线用 pull，避免互相污染。</p>
+<p>还有个常见坑：cache 恢复是解压 tar 包，文件数几万的 node_modules 解压本身就要几十秒。这种情况不如把依赖烤进构建镜像，或者用 pnpm 的 content-addressable store 配合 cache，体积小一个数量级。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

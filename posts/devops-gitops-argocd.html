@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitOps 落地：Argo CD 的三条军规 — TW Legends</title>
+<meta name="description" content="Git 是唯一事实源这句话人人会说，落地时全是细节。分享我们团队跑了一年多的三条规矩。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>GitOps 落地：Argo CD 的三条军规</h1>
+<p class="meta">2025-04-08 · DevOps</p>
+<p>第一条：应用仓库和部署仓库分离。应用仓库管代码和 CI，部署仓库只放 Kustomize/Helm values，Argo CD 只盯部署仓库。这样回滚就是 git revert，审计就是 git log，谁改的、为什么改一清二楚。</p>
+<p>第二条：禁止 kubectl 手改线上。Argo CD 开 selfHeal，谁手改谁被自动还原。紧急情况走 break-glass 流程：先改 Git 再同步，实在来不及就暂停同步、事后 24 小时内补提交。没有这条，GitOps 就是摆设。</p>
+<p>第三条：环境差异只准出现在 values 里，模板全环境共用一份。dev/staging/prod 三套模板迟早漂移成三个系统，出了事根本复现不了。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

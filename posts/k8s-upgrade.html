@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K8s 集群升级不翻车：版本偏差与废弃 API — TW Legends</title>
+<meta name="description" content="一年三个小版本，拖着不升就是攒雷。升级前先扫废弃 API，再谈滚动策略。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>K8s 集群升级不翻车：版本偏差与废弃 API</h1>
+<p class="meta">2025-11-18 · Kubernetes</p>
+<p>K8s 每年发三个小版本，每个版本支持约 14 个月。拖过支持期，安全补丁就没了，云厂商还会强制升级。节奏上建议保持在最新版的 n-1，每季度升一个小版本，小步快跑比跨三版大跳安全得多。</p>
+<p>升级前必做：用 kubent 或 Pluto 扫集群里在用的废弃 API。历史上 extensions/v1beta1 Ingress、policy/v1beta1 PDB 这些大坑，都是升级当天才发现控制器起不来。Helm chart 和 Operator 的兼容矩阵也要逐个核对。</p>
+<p>控制面先升、节点后升，节点池滚动替换时注意 PDB 和拓扑分布，别把同一服务的副本全驱逐到一起。升级窗口选业务低峰，但别选周五晚上——这是用事故换来的经验。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

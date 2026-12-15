@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPA 和 VPA 能一起用吗？能，但要分工 — TW Legends</title>
+<meta name="description" content="一个管副本数，一个管单 Pod 资源。冲突点在内存指标，分开指标维度就能共存。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>HPA 和 VPA 能一起用吗？能，但要分工</h1>
+<p class="meta">2025-08-19 · Kubernetes</p>
+<p>HPA 按指标扩副本，VPA 按历史用量调 requests/limits。两者都盯着 CPU/内存时就会打架：VPA 把 requests 调大，HPA 看到的利用率百分比就变了，扩缩判断全乱。</p>
+<p>常见分工：HPA 管 CPU 或自定义业务指标（QPS、队列长度），VPA 只管内存且用 Initial 模式（只在 Pod 创建时注入，不驱逐重启）。内存通常和流量关系弱、和数据量关系强，交给 VPA 慢慢调正合适。</p>
+<p>还有个前提：HPA 的指标要准，requests 必须设得真实。requests 填个 100m 意思一下，CPU 利用率算出来全是假的，扩缩容就是玄学。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

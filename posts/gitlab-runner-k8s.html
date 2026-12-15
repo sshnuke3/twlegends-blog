@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 K8s 上跑 GitLab Runner：弹性与隔离 — TW Legends</title>
+<meta name="description" content="Kubernetes executor 让每个 job 一个 Pod，干净但慢。镜像预拉取和缓存卷是提速关键。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>在 K8s 上跑 GitLab Runner：弹性与隔离</h1>
+<p class="meta">2025-06-17 · GitLab CI</p>
+<p>用 Kubernetes executor 跑 GitLab Runner，最大的好处是隔离：每个 job 全新 Pod，环境污染、残留进程全没了，扩缩容交给集群。代价是每个 job 都要拉镜像、起 Pod，冷启动几十秒起步。</p>
+<p>提速三件套：构建镜像分层瘦身（多阶段构建，最终镜像只留工具链）；节点上用 image pre-puller 守护进程预拉常用镜像；cache 卷用 RWX 的 PVC 或对象存储后端，别让每个 job 都从零下载依赖。</p>
+<p>安全上注意：Runner 的 ServiceAccount 权限给最小化，job Pod 默认不挂载 SA token，privileged 构建（Docker-in-Docker）尽量换成 Kaniko/BuildKit rootless。CI 是供应链攻击的高价值目标，隔离做不好等于给集群开后门。</p>
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>
