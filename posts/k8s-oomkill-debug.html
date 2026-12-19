@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>看到 137 先别急着加内存。kubectl describe pod 看 Last State 的 Reason：OOMKilled 是容器超过自己的 limit；Evicted 是节点内存压力被驱逐，两者处理方式完全不同。</p>
 <p>如果是容器超限，看监控里 working set 的曲线形态：缓慢爬升不回落是泄漏，尖峰是突发流量或大对象。Java 应用还要查堆外内存——metaspace、direct buffer、线程栈都不在 -Xmx 里，容器 limit 至少要比 Xmx 大 25%。Go 应用把 GOMEMLIMIT 设为 limit 的 90%，让 GC 提前干活而不是被内核杀掉。</p>
 <p>节点级压力则要看 requests 总和是否超卖太多。requests 设得太虚，调度器以为节点还有空，其实物理内存早就满了。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

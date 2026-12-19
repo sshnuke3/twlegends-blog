@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>HPA 按指标扩副本，VPA 按历史用量调 requests/limits。两者都盯着 CPU/内存时就会打架：VPA 把 requests 调大，HPA 看到的利用率百分比就变了，扩缩判断全乱。</p>
 <p>常见分工：HPA 管 CPU 或自定义业务指标（QPS、队列长度），VPA 只管内存且用 Initial 模式（只在 Pod 创建时注入，不驱逐重启）。内存通常和流量关系弱、和数据量关系强，交给 VPA 慢慢调正合适。</p>
 <p>还有个前提：HPA 的指标要准，requests 必须设得真实。requests 填个 100m 意思一下，CPU 利用率算出来全是假的，扩缩容就是玄学。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

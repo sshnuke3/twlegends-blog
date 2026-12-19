@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>第一条：应用仓库和部署仓库分离。应用仓库管代码和 CI，部署仓库只放 Kustomize/Helm values，Argo CD 只盯部署仓库。这样回滚就是 git revert，审计就是 git log，谁改的、为什么改一清二楚。</p>
 <p>第二条：禁止 kubectl 手改线上。Argo CD 开 selfHeal，谁手改谁被自动还原。紧急情况走 break-glass 流程：先改 Git 再同步，实在来不及就暂停同步、事后 24 小时内补提交。没有这条，GitOps 就是摆设。</p>
 <p>第三条：环境差异只准出现在 values 里，模板全环境共用一份。dev/staging/prod 三套模板迟早漂移成三个系统，出了事根本复现不了。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

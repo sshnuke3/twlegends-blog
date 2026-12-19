@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>用 Kubernetes executor 跑 GitLab Runner，最大的好处是隔离：每个 job 全新 Pod，环境污染、残留进程全没了，扩缩容交给集群。代价是每个 job 都要拉镜像、起 Pod，冷启动几十秒起步。</p>
 <p>提速三件套：构建镜像分层瘦身（多阶段构建，最终镜像只留工具链）；节点上用 image pre-puller 守护进程预拉常用镜像；cache 卷用 RWX 的 PVC 或对象存储后端，别让每个 job 都从零下载依赖。</p>
 <p>安全上注意：Runner 的 ServiceAccount 权限给最小化，job Pod 默认不挂载 SA token，privileged 构建（Docker-in-Docker）尽量换成 Kaniko/BuildKit rootless。CI 是供应链攻击的高价值目标，隔离做不好等于给集群开后门。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

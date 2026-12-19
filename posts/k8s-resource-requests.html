@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>很多人把 requests 和 limits 设成一样的值，以为这样最稳。其实两者管的是完全不同的事：requests 是调度器眼里的“占位”，决定 Pod 落到哪个节点；limits 是运行时天花板，CPU 超了被限流（throttling），内存超了直接 OOMKill。</p>
 <p>实践里我用三步：先不设 limits 跑一周，用 VPA 的推荐模式或 Prometheus 的 container_memory_working_set_bytes 看 P95；requests 按 P95 的 1.2 倍设；内存 limits 设为 requests 的 1.5–2 倍留突发空间，CPU limits 干脆不设——CPU 限流带来的延迟抖动比超卖更伤，靠 requests 保证份额就够了。</p>
 <p>QoS 等级也要心里有数：requests==limits 是 Guaranteed，节点压力时最后被驱逐；只设 requests 是 Burstable；啥都不设是 BestEffort，第一个被赶走。核心服务至少 Burstable 起步。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

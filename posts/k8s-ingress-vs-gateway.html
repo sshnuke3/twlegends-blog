@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>Ingress 的问题是能力太薄：重写、限流、灰度全靠各家注解，换个控制器就得重写。Gateway API 把角色拆开了——平台团队管 GatewayClass 和 Gateway，应用团队管 HTTPRoute，权限边界清晰，这对多团队集群是实打实的改进。</p>
 <p>但迁移成本也真实存在：注解生态（cert-manager、external-dns、WAF 集成）在 Gateway 上还在追赶。我的结论：新集群、新项目直接 Gateway API（Envoy Gateway 或 Cilium 都成熟了）；存量 Ingress-Nginx 跑得好好的别动，等下次大版本升级再迁。</p>
 <p>一个提醒：Ingress-Nginx 项目 2025 年宣布退役时间表后，社区维护力度在下降。还在用它的团队应该把迁移排进今年的计划，而不是等安全补丁没人发了再慌。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

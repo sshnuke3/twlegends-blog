@@ -14,6 +14,7 @@ a{color:var(--accent);text-decoration:none}
 h1{font-size:28px;line-height:1.4}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
+<!-- AdSense: 注册后把验证/自动广告代码贴到这里（head 内） -->
 </head>
 <body>
 <main>
@@ -24,6 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>GitLab CI 里 cache 和 artifacts 经常被混用。cache 是跨流水线复用的“草稿纸”，比如 node_modules、.m2、pip 下载目录，命中率靠 key 策略；artifacts 是流水线内部 job 之间传递的“正式文件”，比如构建产物、测试报告，有过期时间、会占存储配额。</p>
 <p>key 的设计是关键：用 lockfile 的哈希做 key（files: [package-lock.json]），依赖不变就全命中；再加一个 fallback-keys 兜底，lockfile 变了也能先恢复旧缓存增量更新。policy 用 pull-push 只在主干，MR 流水线用 pull，避免互相污染。</p>
 <p>还有个常见坑：cache 恢复是解压 tar 包，文件数几万的 node_modules 解压本身就要几十秒。这种情况不如把依赖烤进构建镜像，或者用 pnpm 的 content-addressable store 配合 cache，体积小一个数量级。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>
