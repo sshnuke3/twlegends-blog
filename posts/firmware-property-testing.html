@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固件不用真机也能验：属性测试实操 — TW Legends</title>
+<meta name="description" content="把逻辑抽到主机侧，用随机输入轰炸不变量，真机只剩手感要验。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>固件不用真机也能验：属性测试实操</h1>
+<p class="meta">2026-12-20 · 嵌入式</p>
+<p>嵌入式开发最痛的是验证成本：改一行逻辑，要刷机、要接线、要等设备状态。我的解法是把玩法逻辑和 BSP 彻底解耦，逻辑层在主机上用 C 编译运行，设备上只留薄薄一层驱动和 UI。这样一来，验证的主战场从真机搬到了主机，速度差几个数量级。</p>
+<p>属性测试的核心不是写用例，而是写不变量：存档读写往返不丢数据、任意损坏的存档读入不崩且被钳回合法范围、随机按键序列一百万步不进非法状态、数值永不溢出不为负。随机生成十万个坏存档、跑一百万步状态机，带 ASan 和 UBSan，几秒钟跑完。真抓到过东西：倾斜输入取负溢出、负时间步让计时器回绕、存档里幻影解锁位——全是正常游玩碰不到、坏数据能触发的。</p>
+<p>这套东西的定位要说清：它不是形式化证明，没有数学上的全覆盖；但它把几百万种坏输入在主机上先跑完，真机验证的范围就只剩传感器轴向、按键手感、功耗这些物理量。对个人项目来说，这是性价比最高的一档验证。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

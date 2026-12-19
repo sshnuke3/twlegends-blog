@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 写代码之后，验证靠什么 — TW Legends</title>
+<meta name="description" content="代码生成成本塌了，证明和检查的成本必须跟着塌。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>LLM 写代码之后，验证靠什么</h1>
+<p class="meta">2026-12-19 · AI 工程</p>
+<p>2026 年底几家大厂不约而同押了同一个方向：形式化验证。Anthropic 发布了 Rattle，一门类 Rust 的依赖类型语言，函数带契约，证明检查到 x86 机器码；Google 用 AlphaProof 验 Signal 的机器码；Meta 做了 Code Proof。共同逻辑很简单：LLM 写代码的量已经超过人类评审的量，逐行 code review 这条路走不通了，必须让机器检查机器。</p>
+<p>但要分清层级。最重的一档是 Rattle 这种全证明：人只审几十行契约，代码和证明都由模型写。中间档是 Kani 这类模型检查器：穷举所有输入，证明不崩、不溢出、不违反断言，AWS 已经在生产代码上用。最轻的一档是属性测试加不变量，主机侧随机轰炸。三档解决的问题不同，成本差几个数量级，选哪档取决于代码出事的代价。</p>
+<p>我的判断：短期落地的是中间档和轻档——不换语言、给现有代码加检查；全证明语言要长生态，胜率最低。但方向已经定了：未来工程师的核心技能之一，是把需求写成可检查的契约和不变量。规格写对没有、信任根谁审计，这两件事仍然是人的活。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>
