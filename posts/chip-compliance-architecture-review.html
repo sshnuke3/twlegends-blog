@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>芯片合规进了架构评审：S.6088 只差一个签名 — TW Legends</title>
+<meta name="description" content="331–0 还不是法律，但足够把算力来源、远程访问和供应商清单写进评审表。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://www.twlegends.co/posts/chip-compliance-architecture-review.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="芯片合规进了架构评审：S.6088 只差一个签名 — TW Legends">
+<meta property="og:description" content="331–0 还不是法律，但足够把算力来源、远程访问和供应商清单写进评审表。">
+<meta property="og:url" content="https://www.twlegends.co/posts/chip-compliance-architecture-review.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "芯片合规进了架构评审：S.6088 只差一个签名", "description": "331–0 还不是法律，但足够把算力来源、远程访问和供应商清单写进评审表。", "url": "https://www.twlegends.co/posts/chip-compliance-architecture-review.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "TW Legends"}, "publisher": {"@type": "Organization", "name": "TW Legends", "url": "https://www.twlegends.co/"}, "datePublished": "2026-12-22"}</script>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>芯片合规进了架构评审：S.6088 只差一个签名</h1>
+<p class="meta">2026-12-22 · FDE</p>
+<p>先把状态说准：美国国会的出口管制打包法案 S.6088（MATCH、AI OVERWATCH、Chip Security 等一揽子）参院 12 月 20 日一致同意通过，众院 12 月 21 日以 331–0 通过，两院文本一致，已经送到 Trump 桌上。白宫尚未表态，它还不是法律，150 天的盟友对齐时钟也还没开始走。谁现在跟你说「已经生效」，谁就是在抢跑。</p>
+<p>但工程上不能等生效了再动手。法案里几条跟架构直接相关：生效后 60 天内，商务部要出规则，关注国家企业远程使用受管制芯片（比如租云算力）也要许可；150 天内要对关键芯片制造设备（包括浸没式光刻）落国别管制、盟友不对齐就上域外管制；一年内出口的数据中心芯片要带可验证是否被非法转运的安全机制；违规民事罚款上限从 30 万美元涨到 120 万美元或交易额四倍。换句话说，管制对象从「芯片卖给谁」扩到了「算力被谁远程用、设备谁来维护」。</p>
+<p>我给现场团队的建议是把合规当成架构评审的固定一栏，现在就能做四件事：盘点算力清单——自有和云上的加速卡型号、所在区域、供应商和维护方是谁；盘点访问路径——哪些客户、哪些地区的用户在远程调用这些算力，账号和租户怎么隔离；合同里补条款——供应商的合规状态变化时通知义务和替代方案谁承担；最后留证据链——采购、部署、访问日志能对得上，真被问询时拿得出。</p>
+<p>FDE 的活儿本来就是把外部约束翻译成系统设计。以前约束是数据不出域、权限要审计；现在多了一条：算力本身的来源和使用者也要可证明。签名落不落、什么时候落，是政治问题；你的架构能不能在规则落地时快速适配，是工程问题。后者现在就可以开始准备，成本不高，拖到规则生效再改，成本就不是这个量级了。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>一周 110 万亿 token：批量任务先想路由，别先想模型 — TW Legends</title>
+<meta name="description" content="DeepSeek V4.1 Flash 新版首周吃掉 OpenRouter 三分之一流量，便宜快模型正在接管批量活。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://www.twlegends.co/posts/cheap-model-routing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一周 110 万亿 token：批量任务先想路由，别先想模型 — TW Legends">
+<meta property="og:description" content="DeepSeek V4.1 Flash 新版首周吃掉 OpenRouter 三分之一流量，便宜快模型正在接管批量活。">
+<meta property="og:url" content="https://www.twlegends.co/posts/cheap-model-routing.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "一周 110 万亿 token：批量任务先想路由，别先想模型", "description": "DeepSeek V4.1 Flash 新版首周吃掉 OpenRouter 三分之一流量，便宜快模型正在接管批量活。", "url": "https://www.twlegends.co/posts/cheap-model-routing.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "TW Legends"}, "publisher": {"@type": "Organization", "name": "TW Legends", "url": "https://www.twlegends.co/"}, "datePublished": "2026-12-21"}</script>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>一周 110 万亿 token：批量任务先想路由，别先想模型</h1>
+<p class="meta">2026-12-21 · AI 工程</p>
+<p>一组值得看的数字：12 月 14 日开源的 DeepSeek V4.1 Flash 1214，上线首周（12 月 14–20 日）在 OpenRouter 上跑了约 110 万亿 token，登顶周榜；DeepSeek 三个版本包揽前三，合计约 172 万亿，占平台当周总量约 56%。先把口径说清：这只是经 OpenRouter 路由的 API 流量，不含各家自有 App 和私有部署，token 量测的是用量，不是质量，更不是收入。</p>
+<p>即便打了折扣，信号也足够明确：开发者正在把海量批量任务——代码循环、工具调用、分类抽取、批量生成——往便宜、快、能并行调工具的模型上搬。原因不复杂：这类任务单次价值低、量大、容错高，贵模型的边际能力提升抵不过单价差。真正决定成本的不是「用哪个模型」，而是「什么任务配什么模型」。</p>
+<p>我落地时用的路由分层很朴素：第一层便宜快模型接全部流量，配确定性校验（格式、 schema、规则检查）把关；校验不过或置信度低的，升级到强模型重跑；再不过的，进人工队列。每层都记录通过率和单任务成本，路由阈值用数据调，不用感觉调。缓存能吃掉的重复请求先吃掉，批处理能合并的先合并——这两件事的收益经常比换模型还大。</p>
+<p>衡量口径也要换：别盯每百万 token 单价，盯每个成功任务的总成本，包括重试、升级和人工兜底。便宜模型通过率低一截、重试多两轮，总账可能反而更贵。110 万亿 token 说明市场已经用脚投票了，但投的是「分层路由」这个架构，不是某一个模型。架构是自己的，模型随时可换，这才是这组数字对工程团队真正的启示。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>

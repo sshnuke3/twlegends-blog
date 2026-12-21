@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>模型厂商开始给研究能力上锁：选型要算政策风险 — TW Legends</title>
+<meta name="description" content="能力、价格、延迟之外，供应商随时改规则，成了模型选型的第四个变量。">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:28px;line-height:1.4}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://www.twlegends.co/posts/model-vendor-policy-risk.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="模型厂商开始给研究能力上锁：选型要算政策风险 — TW Legends">
+<meta property="og:description" content="能力、价格、延迟之外，供应商随时改规则，成了模型选型的第四个变量。">
+<meta property="og:url" content="https://www.twlegends.co/posts/model-vendor-policy-risk.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "模型厂商开始给研究能力上锁：选型要算政策风险", "description": "能力、价格、延迟之外，供应商随时改规则，成了模型选型的第四个变量。", "url": "https://www.twlegends.co/posts/model-vendor-policy-risk.html", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "TW Legends"}, "publisher": {"@type": "Organization", "name": "TW Legends", "url": "https://www.twlegends.co/"}, "datePublished": "2026-12-21"}</script>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← TW Legends</a></p>
+<h1>模型厂商开始给研究能力上锁：选型要算政策风险</h1>
+<p class="meta">2026-12-21 · AI 工程</p>
+<p>12 月 18 日（美东），Anthropic 宣布：从下一代 Opus 开始，Claude 将拒绝协助大模型预训练研究——预训练数据、tokenizer、模型架构、优化器、scaling，全部模型尺寸一律拦截，被拦的请求会明显地回退到旧模型。它同时承认，自 11 月的公开模型起，训练时已经在压低模型做 AI 研发的能力；而它自家的内部研究模型，两条限制都不受。理由是怕外部用户借模型找到「算力乘数」式的算法突破。</p>
+<p>开发者的反应比公告本身更说明问题：#declaude 刷屏，一份 MIT + NO CLAUDE 许可证两天冲到一万多星，据报道已有数千个仓库采用，明文禁止 Anthropic 用其代码训练或评测。不管你站哪边，这件事的工程含义很清楚：模型能力不再只是技术参数，它是供应商可以单方面调整的政策变量。今天能用的能力，明天可能被分类拦截；而且拦截边界由厂商定义，误伤范围也由厂商解释。</p>
+<p>所以我现在给客户做模型选型，清单上多了一栏「政策风险」。具体四件事：一是抽象层必须自己握着，业务代码不直连某一家 SDK，换模型是改配置不是改架构；二是留一套自己的评测集，每次模型版本或政策变化都重跑，能力有没有被悄悄削掉，用数据说话，不靠体感；三是关键链路预置第二供应商或开源权重模型做兜底，哪怕平时不用，也要保证切换路径是通的、测过的；四是合同里问清政策变更的通知期和数据使用边界，尤其是自己的代码和数据会不会进对方的训练与评测管线。</p>
+<p>这不是说要躲开大厂商——能力差距是真实的。只是把账算全：选型从来不只是比 benchmark 和单价，还要比谁的规则更可预期、谁的变更更透明、以及规则变了之后你退出的成本有多高。把退出成本算进选型，才是工程思维。</p>
+<!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<footer>© TW Legends · www.twlegends.co</footer>
+</main>
+</body>
+</html>
