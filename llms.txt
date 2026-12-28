@@ -4,8 +4,8 @@ AI × FDE 技术博客：K8s、GitLab Pipeline、DevOps 实操，以及 AI 落�
 
 ## 文章
 - [576 台 H800 服务器被诉：算力供应链的证据链时代](https://www.twlegends.co/posts/megaspeed-singapore-charged.html): 新加坡对 Megaspeed 公司提起刑事指控，576 台含英伟达芯片的服务器转运案进入法庭。合规不再只是美国出口管制的事。
-- [不签也不否决：S.6088 元旦自动成法，时钟开始走了](https://www.twlegends.co/posts/s6088-unsigned-law.html): Trump 拒绝签署芯片出口法案却放行成法。150 天盟友对齐、60 天云访问规则，工程团队的倒计时从元旦开始。
-- [美股 23 小时交易三周了：你的系统还假设夜里没行情吗](https://www.twlegends.co/posts/us-stocks-23-5-trading.html): 纳斯达克与 NYSE Arca 的 23/5 交易上线三周。夜盘、20% 价格带、交易日归属——量化与风控系统要改的假设清单。
+- [美股 23 小时交易遇上圣诞：76 小时停市，系统日历别写死](https://www.twlegends.co/posts/us-stocks-23-5-trading.html): 23/5 上线后第一个圣诞假期，交易日归属、价格带锚点和批处理窗口都要按规则表走。
+- [「我会签」：S.6088 从口头表态到成法，工程时钟怎么算](https://www.twlegends.co/posts/s6088-unsigned-law.html): Trump 12 月 24 日说会签、不否决；签署日决定 60/90/150 天时钟起点，合规排期按最早情形做。
 - [芯片合规进了架构评审：S.6088 只差一个签名](https://www.twlegends.co/posts/chip-compliance-architecture-review.html): 331–0 还不是法律，但足够把算力来源、远程访问和供应商清单写进评审表。
 - [模型厂商开始给研究能力上锁：选型要算政策风险](https://www.twlegends.co/posts/model-vendor-policy-risk.html): 能力、价格、延迟之外，供应商随时改规则，成了模型选型的第四个变量。
 - [一周 110 万亿 token：批量任务先想路由，别先想模型](https://www.twlegends.co/posts/cheap-model-routing.html): DeepSeek V4.1 Flash 新版首周吃掉 OpenRouter 三分之一流量，便宜快模型正在接管批量活。
