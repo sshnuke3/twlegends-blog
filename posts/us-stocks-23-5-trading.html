@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,7 +34,14 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>为什么周四晚上的夜盘不开？因为夜盘成交记的是次日交易日，而周五是假期，没有交易日可以落。这正是 23/5 改造里最容易写错的一条：交易日归属。美东 21:00 到午夜的成交记次日，午夜到晚 8 点记当日；日期切分、T+1 结算、对账逻辑如果按自然日写，夜盘第一笔就会对不上，假期前夜更是直接无处安放。类似的还有官方收盘价：24 日的收盘价由下午 1 点的 Closing Cross 定，不是盘后 5 点的最后成交价；夜盘 20% 价格带的锚点也跟着变。周度期权原本周五到期，这周提前到周四——衍生品的到期日历同样不是写死的。</p>
 <p>对写交易、风控和数据管线的人，这个假期暴露的假设清单很具体。第一，交易日历必须是可查的规则表，不是「周一到周五 9:30–16:00」的硬编码：提前收盘、假期、夜盘取消、到期日顺延都要能表达。第二，批处理窗口变了：以前夜里可以静默跑对账和维护，现在正常周只剩每晚一小时，假期这种 76 小时窗口反而成了稀缺的维护机会，部署节奏要跟着日历走。第三，行情数据管线要处理「长时间无数据」：K 线聚合、VWAP、异常检测如果把停市当成数据中断告警，圣诞节就会半夜叫醒值班的人。</p>
 <p>23/5 的方向不会变，下一步是 24/7，加密市场早就把全天候的系统形态跑通了，美股只是在补课。但全天候不等于无规则：时段、价格带、订单类型限制（夜盘只接受限价单）、交易日归属，全是规则表里的条目。把「市场什么时候开」从代码里抽出来做成配置，再拿这个圣诞假期的真实日历回放一遍你的系统——下一次假期在元旦，1 月 1 日休市、1 月 3 日晚 9 点重启，考题已经发下来了。</p>
+<h2>规则表应该长什么样</h2>
+<p>把交易日历做成配置，至少要能表达五类条目：常规时段（夜盘、盘前、常规、盘后各自的起止和订单类型限制）、假期（全天休市）、提前收盘（常规时段缩短、盘后是否跟随）、夜盘取消（次日是假期时前一晚夜盘不开）、衍生品到期顺延（周五到期遇假期提前到周四）。每类条目都要带生效日期范围，因为交易所改规则是常态，23/5 本身就是今年刚改的。时区处理上存美东时间加夏令时规则，不要存换算好的 UTC 偏移——夏令时切换那一周，写死的偏移会让你提前或延后一小时开盘。</p>
+<h2>假期回放：拿真实日历测系统</h2>
+<p>这个圣诞假期是最好的免费测试用例。把 12 月 24 日下午 1 点提前收盘、盘后 5 点结束、当晚夜盘取消、25 日休市、27 日晚 9 点夜盘重启这条时间线喂给你的系统，逐项检查：官方收盘价取的是不是 Closing Cross 而不是最后成交价；24 日夜里有没有生成本不该存在的 K 线；对账任务在 76 小时无数据期间是静默跳过还是报错刷屏；风控的价格带锚点在 27 日夜盘开盘时用的是 24 日收盘价还是某个中间价；期权到期处理有没有把周五到期的合约正确提前。五项全过，元旦那次基本就稳了。</p>
+<h2>批处理和值班的新节奏</h2>
+<p>23/5 之后，留给批处理的窗口从「每晚八小时」缩到「每晚一小时」，这意味着对账、清算文件生成、模型重训这类任务要么拆小、要么在线化。假期长窗口反而成了部署和数据修复的黄金时间，但前提是你的发布日历和交易日历联动——别在 27 日晚 9 点夜盘开盘前半小时还在跑数据库迁移。值班告警也要改：行情中断的判定阈值必须感知交易时段，休市期间无数据是正常状态，夜盘期间无数据才是事故。把「市场开没开」做成一个可查询的服务，让告警、批处理、数据管线都去问它，而不是各自写一份判断逻辑。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="model-vendor-policy-risk.html">模型厂商开始给研究能力上锁：选型要算政策风险</a> <span class="meta">2026-12-21 · AI 工程</span></li><li><a href="cheap-model-routing.html">一周 110 万亿 token：批量任务先想路由，别先想模型</a> <span class="meta">2026-12-21 · AI 工程</span></li><li><a href="verified-code-llm.html">LLM 写代码之后，验证靠什么</a> <span class="meta">2026-12-19 · AI 工程</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

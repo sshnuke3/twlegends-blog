@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,6 +34,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>二，镜像供应链：构建产物签名（cosign）、SBOM 生成、漏洞扫描卡点（Trivy/Grype），扫描不过不许推生产仓库。三，Runner 隔离：共享 Runner 不跑不可信代码，fork 的 MR 流水线要人工批准。</p>
 <p>四，最小权限：部署用的 token 只给目标环境权限，K8s 侧用独立 SA + RBAC 收紧。五，审计：谁改了 .gitlab-ci.yml、谁手动触发了生产部署，全部留痕。CI 安全不是加个扫描 job 就完事，是整条链路的权限设计。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="gitlab-runner-k8s.html">在 K8s 上跑 GitLab Runner：弹性与隔离</a> <span class="meta">2025-06-17 · GitLab CI</span></li><li><a href="gitlab-pipeline-cache.html">GitLab Pipeline 提速：缓存与制品的正确姿势</a> <span class="meta">2025-02-18 · GitLab CI</span></li><li><a href="megaspeed-singapore-charged.html">576 台 H800 服务器被诉：算力供应链的证据链时代</a> <span class="meta">2026-12-28 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,6 +34,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>提速三件套：构建镜像分层瘦身（多阶段构建，最终镜像只留工具链）；节点上用 image pre-puller 守护进程预拉常用镜像；cache 卷用 RWX 的 PVC 或对象存储后端，别让每个 job 都从零下载依赖。</p>
 <p>安全上注意：Runner 的 ServiceAccount 权限给最小化，job Pod 默认不挂载 SA token，privileged 构建（Docker-in-Docker）尽量换成 Kaniko/BuildKit rootless。CI 是供应链攻击的高价值目标，隔离做不好等于给集群开后门。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="gitlab-pipeline-security.html">GitLab Pipeline 安全：从密钥到供应链</a> <span class="meta">2025-09-16 · GitLab CI</span></li><li><a href="gitlab-pipeline-cache.html">GitLab Pipeline 提速：缓存与制品的正确姿势</a> <span class="meta">2025-02-18 · GitLab CI</span></li><li><a href="megaspeed-singapore-charged.html">576 台 H800 服务器被诉：算力供应链的证据链时代</a> <span class="meta">2026-12-28 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

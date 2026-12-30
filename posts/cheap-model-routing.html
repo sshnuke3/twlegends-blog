@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,6 +34,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>我落地时用的路由分层很朴素：第一层便宜快模型接全部流量，配确定性校验（格式、 schema、规则检查）把关；校验不过或置信度低的，升级到强模型重跑；再不过的，进人工队列。每层都记录通过率和单任务成本，路由阈值用数据调，不用感觉调。缓存能吃掉的重复请求先吃掉，批处理能合并的先合并——这两件事的收益经常比换模型还大。</p>
 <p>衡量口径也要换：别盯每百万 token 单价，盯每个成功任务的总成本，包括重试、升级和人工兜底。便宜模型通过率低一截、重试多两轮，总账可能反而更贵。110 万亿 token 说明市场已经用脚投票了，但投的是「分层路由」这个架构，不是某一个模型。架构是自己的，模型随时可换，这才是这组数字对工程团队真正的启示。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="us-stocks-23-5-trading.html">美股 23 小时交易遇上圣诞：76 小时停市，系统日历别写死</a> <span class="meta">2026-12-26 · AI 工程</span></li><li><a href="model-vendor-policy-risk.html">模型厂商开始给研究能力上锁：选型要算政策风险</a> <span class="meta">2026-12-21 · AI 工程</span></li><li><a href="verified-code-llm.html">LLM 写代码之后，验证靠什么</a> <span class="meta">2026-12-19 · AI 工程</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

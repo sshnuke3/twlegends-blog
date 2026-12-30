@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,7 +34,21 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>对做 AI 基础设施的人，这条新闻的技术含量在「证据链」三个字。576 台服务器不是一箱芯片，每台都有序列号、出厂记录、物流单、机柜位置和上电日志。转运链条之所以能被逐台写进起诉书，是因为现代 GPU 服务器从出厂到上架全程留痕：BMC 管理口的资产标签、云厂商的租户计费、固件里的设备证书。以前灰色算力的风险模型是「被海关扣」，现在是「两年后被某个司法辖区翻旧账，而且账目精确到台」。</p>
 <p>落到工程实践，我建议把算力资产当成金融资产管：每台加速卡服务器建台账——序列号、采购合同、最终用户声明、部署机房、租户清单，变更要留审批记录；租云算力时在合同里写清供应商的芯片来源合规承诺和审计权；自建机房的，BMC 和带外管理日志至少保留两年，别让日志轮转把证据转没了。这些事平时看是内控成本，出事时就是免责证据。</p>
 <p>更大的图景是：芯片管制正在从「边境管制」变成「全生命周期管制」。美国管出口、新加坡管转运所得、接下来还会有云服务商管远程访问。算力来源可证明，正在和数据不出域、权限可审计并列，成为 AI 系统设计的三条硬约束。早点把台账建起来，比事后补账便宜得多。</p>
+<h2>台账要记到什么粒度</h2>
+<p>「建台账」说起来容易，粒度定错了等于白建。能应对审计的台账，至少包含四层信息。资产层：每台服务器的序列号、加速卡型号与数量、采购合同号、发票与付款记录。流转层：出厂、报关、入仓、上架、迁移、下线，每次位置变更的时间、经手人和审批单。用途层：最终用户声明、部署机房、服务对象、租户清单，租户变更要留历史版本而不是覆盖。证据层：BMC 日志、带外管理访问记录、固件版本与设备证书指纹，保留期按年算并做异地备份。这四层里，流转层和用途层最容易缺——采购和上架有人管，中间转手和租户变更往往靠聊天记录。</p>
+<h2>租云算力时问供应商的五个问题</h2>
+<ul>
+<li>芯片的采购渠道和最终用户声明，能否在合同附件里写明并承诺可审计？</li>
+<li>机房所在地和设备所有权结构，是否涉及多层转租？转租链条越长，证据链越脆。</li>
+<li>如果上游供应商被调查或断供，替代算力的切换方案和时限是什么？</li>
+<li>租户隔离做到什么粒度，计费和访问日志保留多久，审计时能否提供？</li>
+<li>合同里有没有合规事件的通知义务和无责退出条款？</li>
+</ul>
+<p>这五个问题问出来，供应商的反应本身就是信息：流程成熟的云厂商有现成答案，含糊其辞的说明台账大概率不存在。价格便宜两成但答不上来，省下的钱是在替别人的合规风险买单。</p>
+<h2>证据链思维的本质</h2>
+<p>这起案件给所有 AI 基础设施从业者的提醒是：算力资产的合规属性不会随时间衰减，反而随调查深入而升值。2024 年上半年的转运，2026 年底在两个司法辖区同时进入法庭，中间隔了两年多。你的日志保留策略、合同归档年限、台账完整度，要按「两年后有人逐台对账」的标准定，而不是按「今年审计过关」的标准定。把这件事当成和数据备份同级的基础设施投资，成本其实不高——贵的是事后补账，而且很多账事后根本补不回来。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="s6088-unsigned-law.html">「我会签」：S.6088 从口头表态到成法，工程时钟怎么算</a> <span class="meta">2026-12-24 · FDE</span></li><li><a href="chip-compliance-architecture-review.html">芯片合规进了架构评审：S.6088 只差一个签名</a> <span class="meta">2026-12-22 · FDE</span></li><li><a href="small-device-market.html">小设备生态的货架经济学</a> <span class="meta">2026-12-17 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

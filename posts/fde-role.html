@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,17 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>FDE（Forward Deployed Engineer，前线部署工程师）的定义一句话：驻扎在客户现场、对业务结果负责的工程师。不是售前（卖完就走），不是实施顾问（照手册配置），也不是外包驻场（按人天计费、听指挥干活）。FDE 带着产品能力进场，目标是让客户的业务指标动起来。</p>
 <p>工作内容三块：理解业务（跟一线人员一起干活，摸清真实流程而不是 PPT 上的流程）；快速构建（用产品平台 + 定制代码把解决方案搭出来，周期以周计）；反馈产品（把现场发现的共性需求带回产品团队，变成平台能力而不是一次性定制）。</p>
 <p>为什么 AI 时代这个角色爆发：模型能力是通用的，但数据、流程、权限、组织全是具体的。最后一公里的距离不会因为模型变强而消失，只会因为模型变强而显得更贵。谁能把这段距离走完，谁就拿到企业 AI 的订单。</p>
+<h2>一天具体干什么</h2>
+<p>把 FDE 的一周拆开看，大概是这样：两天泡在客户现场，跟一线人员一起处理真实工单，记录他们绕开系统的那些土办法——土办法往往就是需求说明书；两天写代码和调系统，把上周确认的场景做成能用的切片，部署到客户环境里让真人试用；一天跟产品团队对齐，把现场发现的问题分成三类：客户特有的流程差异（留在定制层）、多个客户都会遇到的共性缺口（进产品路线图）、产品本身的 bug（走正常修复流程）。这个节奏的核心是反馈回路短：现场发现的问题，一周内要么被解决，要么被明确拒绝并说明理由，悬空是最伤信任的。</p>
+<h2>和相邻角色的边界</h2>
+<p>售前解决「为什么买」，FDE 解决「买了之后怎么产生价值」；实施顾问按标准手册配置，FDE 要判断手册之外的部分怎么处理；外包驻场按客户指令干活，FDE 对结果负责，所以有权对不合理的需求说不；客户成功经理维护关系和续约，FDE 交付的是系统和指标变化。边界不清是 FDE 团队最常见的死法：被当成免费售前去救单、被当成驻场开发去填人头、被当成客服去接工单。判断标准很简单——如果这个人的工作可以被工时单完整描述，他就不是 FDE。</p>
+<h2>什么样的人适合</h2>
+<p>技术上要全栈但不求精深：能独立把数据接进来、把服务部署上去、把权限和审计配好，遇到深度问题知道找谁。业务上要有翻译能力：把一线人员的抱怨翻译成系统需求，再把系统限制翻译成业务能接受的方案。性格上要能承受模糊：现场的问题定义经常是错的，目标会在中途变，没有标准答案。还有一条容易被忽略的：FDE 必须愿意把自己做的一次性定制亲手产品化甚至删掉。把现场方案当成个人作品舍不得动的人，做不好这个角色——他的价值在客户指标和产品进化，不在代码量。</p>
+<h2>公司什么时候该设这个角色</h2>
+<p>产品已经能卖、但客户用不起来的时候；续约率卡在「买了没用」而不是「太贵」的时候；每个大客户的交付都在重复造轮子的时候。反过来，产品还没找到市场契合时设 FDE，只会把产品问题掩盖成服务问题。FDE 是放大器，不是发动机。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<p>最后说一句组织层面的：FDE 团队的汇报线最好直通产品负责人，而不是挂在销售或交付部门下面。挂在销售下面，激励会把人推向救单和承诺；挂在交付下面，激励会把人推向工时和验收单。只有当他的反馈能直接进入产品路线图、他的成功由客户指标和续约定义时，这个角色才成立。招人时也一样，先想清楚你买的是结果还是人头，再决定岗位说明书怎么写。</p>
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="megaspeed-singapore-charged.html">576 台 H800 服务器被诉：算力供应链的证据链时代</a> <span class="meta">2026-12-28 · FDE</span></li><li><a href="s6088-unsigned-law.html">「我会签」：S.6088 从口头表态到成法，工程时钟怎么算</a> <span class="meta">2026-12-24 · FDE</span></li><li><a href="chip-compliance-architecture-review.html">芯片合规进了架构评审：S.6088 只差一个签名</a> <span class="meta">2026-12-22 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

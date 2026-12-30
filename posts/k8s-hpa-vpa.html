@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -33,6 +34,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>常见分工：HPA 管 CPU 或自定义业务指标（QPS、队列长度），VPA 只管内存且用 Initial 模式（只在 Pod 创建时注入，不驱逐重启）。内存通常和流量关系弱、和数据量关系强，交给 VPA 慢慢调正合适。</p>
 <p>还有个前提：HPA 的指标要准，requests 必须设得真实。requests 填个 100m 意思一下，CPU 利用率算出来全是假的，扩缩容就是玄学。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="k8s-upgrade.html">K8s 集群升级不翻车：版本偏差与废弃 API</a> <span class="meta">2025-11-18 · Kubernetes</span></li><li><a href="k8s-oomkill-debug.html">Pod 被 OOMKill 了，怎么查是谁的锅</a> <span class="meta">2025-05-20 · Kubernetes</span></li><li><a href="k8s-ingress-vs-gateway.html">Ingress 还是 Gateway API？2025 年的选型结论</a> <span class="meta">2025-03-11 · Kubernetes</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

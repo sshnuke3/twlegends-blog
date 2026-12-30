@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,21 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>看到 137 先别急着加内存。kubectl describe pod 看 Last State 的 Reason：OOMKilled 是容器超过自己的 limit；Evicted 是节点内存压力被驱逐，两者处理方式完全不同。</p>
 <p>如果是容器超限，看监控里 working set 的曲线形态：缓慢爬升不回落是泄漏，尖峰是突发流量或大对象。Java 应用还要查堆外内存——metaspace、direct buffer、线程栈都不在 -Xmx 里，容器 limit 至少要比 Xmx 大 25%。Go 应用把 GOMEMLIMIT 设为 limit 的 90%，让 GC 提前干活而不是被内核杀掉。</p>
 <p>节点级压力则要看 requests 总和是否超卖太多。requests 设得太虚，调度器以为节点还有空，其实物理内存早就满了。</p>
+<h2>排查顺序：先分清三种死法</h2>
+<p>Pod 消失或重启，先看三个地方。kubectl describe pod 的 Last State：Reason 是 OOMKilled，说明容器内存超过自己的 limit 被内核杀掉；Reason 是 Error 且 exit code 137，也可能是应用自己收到 SIGKILL。事件里有 Evicted，说明节点内存压力，kubelet 主动驱逐，常见于 requests 总和超卖或节点上有大内存进程。还有一种是节点直接 NotReady，那是节点级故障，和单个 Pod 无关。三种死法的修法完全不同：超限调应用或 limit，驱逐调 requests 和节点容量，节点故障找基础设施。顺序搞错，就会陷入「加内存—还死—再加」的循环。</p>
+<h2>看曲线形态定性</h2>
+<p>确认是容器超限后，看 working set 曲线。缓慢爬升不回落：大概率泄漏，或者缓存无上限增长，查堆转储和缓存配置。周期性尖峰：定时任务、批量处理、大文件加载，看尖峰时刻和业务日志对齐。启动即冲高然后被杀：初始化加载了太多数据，或者 JVM 堆加堆外超过了 limit。流量相关的锯齿：并发无上限，每个请求占一份内存，高峰时叠加爆掉，要给并发和队列设上限。曲线形态比任何猜测都可靠，先看图再动手。</p>
+<h2>各语言的容器内存要点</h2>
+<ul>
+<li>Java：容器 limit 至少比 -Xmx 大 25%，给 metaspace、direct buffer、线程栈和 JVM 自身留空间；用 -XX:MaxRAMPercentage 而不是写死堆大小，limit 调整时堆能跟随。</li>
+<li>Go：设 GOMEMLIMIT 为 limit 的 90% 左右，让 GC 在被内核杀之前主动回收；注意它不包含某些堆外分配，留余量。</li>
+<li>Python：多进程 worker 的内存是进程数乘以单进程占用，gunicorn 的 worker 数要按内存算，不要按 CPU 核数无脑翻倍。</li>
+<li>Node.js：--max-old-space-size 要和 limit 对齐，默认堆上限在小 limit 容器里会先于 limit 触发，但大 limit 时又可能浪费。</li>
+</ul>
+<h2>止血与根治</h2>
+<p>线上止血可以先调高 limit 或加副本分摊，但要留工单追根因。根治看三件事：应用内存形态是否合理、requests 是否真实反映占用、节点超卖比例是否可控。OOMKill 是结果不是原因，每次复盘都要回答「内存为什么涨到那里」，答不上来，下次还会来。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="k8s-upgrade.html">K8s 集群升级不翻车：版本偏差与废弃 API</a> <span class="meta">2025-11-18 · Kubernetes</span></li><li><a href="k8s-hpa-vpa.html">HPA 和 VPA 能一起用吗？能，但要分工</a> <span class="meta">2025-08-19 · Kubernetes</span></li><li><a href="k8s-ingress-vs-gateway.html">Ingress 还是 Gateway API？2025 年的选型结论</a> <span class="meta">2025-03-11 · Kubernetes</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,22 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>FDE 进场的第一周，我只做三件事：跟业务人员一起上班（看他们真实怎么干活，包括那些绕开系统的 Excel 和微信群）；摸数据（数据在哪、谁管、质量如何、权限怎么批）；找对人（谁是真正的决策者、谁是一线意见领袖、谁会因为你的系统多干活）。</p>
 <p>第二到四周做一个最小的端到端切片：选一个痛点明确、数据可得、两周能见效的场景，做出来给一线用。目的不是功能多全，是验证三件事：数据通不通、流程接不接得住、用户愿不愿意用。这个切片的成败决定后面半年的合作质量。</p>
 <p>最忌讳的是拿着总部的方案蓝图进场推行。现场的问题定义错了，后面做得越快错得越远。FDE 的价值恰恰在于先定义对问题。</p>
+<h2>第一周：三张清单</h2>
+<p>跟班观察不要靠记忆，落成三张清单。流程清单：目标业务从触发到结束的每一步，谁做、用什么系统、耗时多久、哪一步最常返工；特别标注那些绕开系统的环节——Excel 台账、微信群确认、纸质签字，它们存在说明系统在那一步不好用或者不存在。数据清单：每个关键数据在哪、谁维护、更新频率、质量问题（缺失、重复、口径冲突）、申请权限的流程和周期。人物清单：拍板的人、实际干活的人、会因为新系统多干活的人、以及表面配合实际观望的人。这三张清单就是后面所有方案的地基，客户给的需求文档只能当参考，不能当事实。</p>
+<h2>第二到四周：切片怎么选</h2>
+<p>最小端到端切片的选题标准有四条：痛点是真的（用户每周都骂，不是领导想象的）；数据现成（不需要先做三个月数据治理）；范围小（一类单据、一个部门、一条流程）；结果可量（处理时长、错误率、人工干预次数，至少一个能前后对比）。切片上线后盯三件事：用户是否自愿用（不用强制推广的那种）、异常情况怎么兜底（系统拿不准时转人工的路径是否顺畅）、数据质量问题暴露了多少。切片的真正产出不是功能，是这三件事的答案——它们决定了下一阶段是扩范围、先治数据，还是回头重谈问题定义。</p>
+<h2>头 30 天的红线</h2>
+<ul>
+<li>不要承诺蓝图里没有验证过的指标，尤其是「效率提升 X%」这类拍脑袋数字。</li>
+<li>不要绕过一线直接跟领导汇报方案，一线最后发现时，抵触会加倍。</li>
+<li>不要为了赶进度把权限和审计留到「二期」，企业现场的信任丢一次很难找回来。</li>
+<li>不要把客户现场的特殊流程当成产品需求带回总部，先分清共性和个性。</li>
+</ul>
+<p>30 天结束时应该交付的东西：三张清单、一个在用的切片、一份带基线数据的阶段报告、以及下一阶段的范围建议。做到这些，合作就从「供应商进场」变成了「一起做事」，后面的路会顺很多。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<p>还有一个细节值得单独说：阶段报告不要写成流水账。给客户管理层看的版本只讲三件事——基线是多少、切片跑出了什么结果、下一阶段需要他们拍什么板（数据权限、业务配合人、范围取舍）。技术细节放附录。FDE 的沟通能力很大一部分体现在把现场复杂性翻译成管理层能决策的选项，而不是把所有细节倒给对方。30 天时这份报告的质量，往往决定客户愿不愿意把更大的范围交给你。</p>
+<p>时间分配上给个参考：第一周观察和清单占八成，不要急着写代码；第二周选切片、定验收指标；第三到四周做切片并让一线试用、收集反馈。每天留半小时写现场笔记，把当天看到的流程、数据问题和人物态度记下来——这些笔记一个月后就是阶段报告和产品反馈的原材料，靠回忆补是补不全的。</p>
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="megaspeed-singapore-charged.html">576 台 H800 服务器被诉：算力供应链的证据链时代</a> <span class="meta">2026-12-28 · FDE</span></li><li><a href="s6088-unsigned-law.html">「我会签」：S.6088 从口头表态到成法，工程时钟怎么算</a> <span class="meta">2026-12-24 · FDE</span></li><li><a href="chip-compliance-architecture-review.html">芯片合规进了架构评审：S.6088 只差一个签名</a> <span class="meta">2026-12-22 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

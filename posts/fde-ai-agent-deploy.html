@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,17 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>第一道数据：企业数据散在十几个系统里，口径不一致、质量参差。Agent 再聪明，喂进去的是脏数据，出来的是自信的胡说。数据接入和治理占项目工时的一半以上，这很正常。</p>
 <p>第二道权限：Agent 能读什么、能写什么、能替谁做决定，必须和企业的权限体系对齐，还要全程审计。第三道评测：上线前要有业务方认可的评测集，上线后要持续监控漂移，“感觉还行”不是验收标准。</p>
 <p>第四道成本：Token 账单随用量线性涨，架构上要做模型分级（小模型处理简单请求）和缓存。第五道责任：Agent 做错了谁负责？流程上必须有人工兜底和回滚机制。这五道坎没有一道是模型问题，全是工程和组织问题——这正是 FDE 的主场。</p>
+<h2>数据这道坎的真实工时分布</h2>
+<p>说数据占一半工时不是夸张。典型构成是：找数据（散在 ERP、CRM、工单系统、共享盘和个人电脑里，先要摸清家底）、通接口（老系统没有 API，要靠数据库只读账号、定时导出甚至 RPA 抓取）、对口径（同一个「客户」在三个系统里是三套编码）、洗质量（缺失值、重复记录、过期状态）、做权限映射（数据能给 Agent 看的范围要和人的权限对齐）。这五件事里只有最后一件和 AI 有关，前面全是传统数据工程。所以排期时把数据接入单独列里程碑、单独验收，不要和模型调优混在一起，否则延期了都不知道卡在哪。</p>
+<h2>权限和责任要一起设计</h2>
+<p>Agent 的权限模型建议分三级：只读（查数据、生成草稿）、可写但需确认（改单据、发通知，执行前人工点确认）、自主执行（低风险高频动作，如打标签、归档）。每一级都要有审计日志：谁触发、用了什么数据、做了什么决定、结果如何。责任划分随之明确：只读出错是信息质量问题，确认级出错是确认人负责，自主级出错是系统设计负责——上线前把这张表跟客户法务和业务方一起过一遍，比出事后扯皮强得多。回滚机制也要提前想：Agent 批量改错了数据，怎么一键还原到改之前的状态，有没有快照和变更记录。</p>
+<h2>评测集怎么建</h2>
+<p>评测集不要用公开基准，要用客户自己的真实案例：从历史工单里抽 200 到 500 条，业务方标注期望结果，覆盖常见情况、边界情况和「应该拒绝或转人工」的情况。上线门槛写进合同：准确率、转人工率、平均处理时长，达不到不上线。上线后每周抽样复评，监控数据分布漂移——业务变了、数据变了，昨天的评测结论今天可能就不成立。评测集本身是资产，要版本化管理，每次模型或提示词变更都跑一遍回归。</p>
+<h2>成本控制的顺序</h2>
+<p>先做路由再谈优化：简单请求给小模型，复杂推理才上大模型；能缓存的上下文和结果都缓存；批处理任务走异步低价通道。Token 账单要按场景拆分记账，让客户看清钱花在哪个流程上——成本可见，优化才有方向，续约谈判也才有依据。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<p>五道坎的顺序也有讲究：数据和权限是地基，先过；评测是验收标准，要在开发前就和业务方定好，而不是上线前补；成本和责任是运营问题，上线前设计、上线后持续调。很多项目失败不是因为某一道坎过不去，而是顺序错了——先把 Agent 做得很炫，临上线才发现数据权限批不下来，或者评测标准业务方根本不认可。FDE 的价值，就是在项目开始时把这五道坎的顺序和验收方式排清楚。</p>
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="megaspeed-singapore-charged.html">576 台 H800 服务器被诉：算力供应链的证据链时代</a> <span class="meta">2026-12-28 · FDE</span></li><li><a href="s6088-unsigned-law.html">「我会签」：S.6088 从口头表态到成法，工程时钟怎么算</a> <span class="meta">2026-12-24 · FDE</span></li><li><a href="chip-compliance-architecture-review.html">芯片合规进了架构评审：S.6088 只差一个签名</a> <span class="meta">2026-12-22 · FDE</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

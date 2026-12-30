@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,21 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>K8s 每年发三个小版本，每个版本支持约 14 个月。拖过支持期，安全补丁就没了，云厂商还会强制升级。节奏上建议保持在最新版的 n-1，每季度升一个小版本，小步快跑比跨三版大跳安全得多。</p>
 <p>升级前必做：用 kubent 或 Pluto 扫集群里在用的废弃 API。历史上 extensions/v1beta1 Ingress、policy/v1beta1 PDB 这些大坑，都是升级当天才发现控制器起不来。Helm chart 和 Operator 的兼容矩阵也要逐个核对。</p>
 <p>控制面先升、节点后升，节点池滚动替换时注意 PDB 和拓扑分布，别把同一服务的副本全驱逐到一起。升级窗口选业务低峰，但别选周五晚上——这是用事故换来的经验。</p>
+<h2>升级前的检查清单</h2>
+<ul>
+<li>废弃 API 扫描：kubent 或 Pluto 跑一遍，列出集群里还在用的、目标版本将移除的 API，逐个改到新版本并验证控制器行为。</li>
+<li>组件兼容矩阵：CNI、CSI、Ingress/Gateway 控制器、cert-manager、监控栈、Operator，逐个核对与目标 K8s 版本的兼容声明，顺序上先升组件再升集群还是反过来，按各自文档来。</li>
+<li>etcd 备份与恢复演练：备份做了不算数，恢复演练过才算数；升级窗口前确认快照可用。</li>
+<li>节点镜像与运行时：kubelet 版本偏差规则（不能高于 apiserver，最多低两个小版本）、容器运行时与新版的兼容性。</li>
+<li>回滚预案：控制面升级失败怎么退，节点池能不能切回旧镜像，谁拍板中止。</li>
+</ul>
+<h2>滚动顺序的细节</h2>
+<p>控制面先升：apiserver、controller-manager、scheduler 依次滚动，每步确认健康再继续。节点后升：按节点池逐个排空、升级、放回，排空前检查 PodDisruptionBudget 是否会卡住驱逐——PDB 设得太严（比如 minAvailable 等于副本数）会让排空永远完不成，这是升级当晚最常见的卡点，提前把 PDB 和副本数对一遍。拓扑分布也要看：同一服务的副本如果全被驱逐到同一个可用区，升级期间的高可用就是假的。云厂商的托管集群把这些自动化了大半，但 PDB 和废弃 API 仍然是你的责任，托管不等于免检。</p>
+<h2>节奏与组织</h2>
+<p>保持 n-1、每季度升一个小版本，本质是把大风险拆成小风险：每个小版本的变化可控，团队对升级流程保持熟练，废弃 API 有足够时间迁移。拖成两年升一次，等于把四五个版本的变更、API 移除和组件兼容问题攒成一次大考，还要在云厂商强制升级的截止日期前完成，毫无议价空间。把升级写进季度计划、配上固定的检查清单和演练环境，它就是例行维护；不写，它迟早以事故的形式来找你。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<p>还有一个容易被低估的点：升级窗口的沟通。提前一周通知业务方，说明窗口时间、预期影响（哪些服务会滚动重启、延迟可能短暂升高）、回滚条件和联系人。升级当晚保持一条实时通报线，进度、异常、是否触发回滚都同步。技术上无事发生、但没人知道发生了什么的升级，和出事的升级一样消耗信任。把沟通做成清单的一部分，升级才能真正变成例行维护。</p>
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="k8s-hpa-vpa.html">HPA 和 VPA 能一起用吗？能，但要分工</a> <span class="meta">2025-08-19 · Kubernetes</span></li><li><a href="k8s-oomkill-debug.html">Pod 被 OOMKill 了，怎么查是谁的锅</a> <span class="meta">2025-05-20 · Kubernetes</span></li><li><a href="k8s-ingress-vs-gateway.html">Ingress 还是 Gateway API？2025 年的选型结论</a> <span class="meta">2025-03-11 · Kubernetes</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>

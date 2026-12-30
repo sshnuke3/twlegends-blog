@@ -13,6 +13,7 @@ main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 a{color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font-size:13px}
 h1{font-size:28px;line-height:1.4}
+.related{margin-top:48px;border-top:1px solid var(--border);padding-top:20px}.related h2{font-size:18px;margin:0 0 12px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}h2{font-size:21px;margin:36px 0 12px;line-height:1.5}ul{padding-left:22px}li{margin:6px 0}
 footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5169623196156680" crossorigin="anonymous"></script>
@@ -32,7 +33,22 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
 <p>很多人把 requests 和 limits 设成一样的值，以为这样最稳。其实两者管的是完全不同的事：requests 是调度器眼里的“占位”，决定 Pod 落到哪个节点；limits 是运行时天花板，CPU 超了被限流（throttling），内存超了直接 OOMKill。</p>
 <p>实践里我用三步：先不设 limits 跑一周，用 VPA 的推荐模式或 Prometheus 的 container_memory_working_set_bytes 看 P95；requests 按 P95 的 1.2 倍设；内存 limits 设为 requests 的 1.5–2 倍留突发空间，CPU limits 干脆不设——CPU 限流带来的延迟抖动比超卖更伤，靠 requests 保证份额就够了。</p>
 <p>QoS 等级也要心里有数：requests==limits 是 Guaranteed，节点压力时最后被驱逐；只设 requests 是 Burstable；啥都不设是 BestEffort，第一个被赶走。核心服务至少 Burstable 起步。</p>
+<h2>一个可落地的基线流程</h2>
+<p>新服务上线时，我的默认动作是：requests 先按开发环境实测的峰值内存和 CPU 给一个保守值，limits 只设内存（requests 的 1.5 到 2 倍），CPU limits 不设。上线后观察一周，用 Prometheus 查 container_memory_working_set_bytes 的 P95 和 CPU 使用率曲线；一周后按 P95 的 1.2 倍修正 requests。之后每季度复查一次，或者在大促、版本大改后复查。关键是把这件事做成节奏，而不是出事了才想起来调。VPA 的推荐模式可以常开当参考，但它的推荐值基于历史窗口，业务有明显周期（比如月结、双十一）时要把窗口拉长到覆盖完整周期。</p>
+<h2>CPU limits 为什么慎设</h2>
+<p>CPU 和内存的性质不同：内存超了没法借，只能杀；CPU 超了可以排队，只是变慢。设了 CPU limit，容器在每个调度周期内的可用时间被硬性截断，哪怕节点上 CPU 大量空闲，进程也会被 throttling 暂停，表现为延迟毛刺，而且这种毛刺在监控上很难和应用问题区分。requests 已经保证了份额分配——节点繁忙时按 requests 比例分 CPU；节点空闲时让它多用，是免费的性能。所以除非有强隔离需求（多租户、计费），CPU limits 不设或设得很高，是更划算的选择。</p>
+<h2>常见误设清单</h2>
+<ul>
+<li>requests 和 limits 设成一样求「稳定」：内存突发直接 OOMKill，CPU 被限流，两个雷一起埋。</li>
+<li>requests 填 100m、128Mi 意思一下：调度器以为节点很空，塞满 Pod 后物理资源爆掉，HPA 的利用率也全是假的。</li>
+<li>照抄别人的 YAML：每个应用的内存形态不同，Java、Go、Python 的基线完全不在一个量级。</li>
+<li>只调 limit 不查泄漏：内存缓慢爬升的应用，加 limit 只是推迟 OOMKill 的时间。</li>
+<li>忘了 init 容器和 sidecar：它们的 requests 也计入调度，日志采集、服务网格代理的开销要算进去。</li>
+</ul>
+<h2>和容量规划的关系</h2>
+<p>requests 的总和就是集群的容量账本。requests 设得真实，节点利用率、扩容时机、成本分摊才有依据；设得虚假，账本就是假的，容量规划全靠猜。这也是为什么我把「requests 是否真实」当成平台治理的基本功来抓——它一个字段，同时决定调度、弹性、成本和稳定性四件事。</p>
 <!-- AdSense 广告位预留：过审后在此插入广告单元代码 -->
+<nav class="related"><h2>相关阅读</h2><ul><li><a href="k8s-upgrade.html">K8s 集群升级不翻车：版本偏差与废弃 API</a> <span class="meta">2025-11-18 · Kubernetes</span></li><li><a href="k8s-hpa-vpa.html">HPA 和 VPA 能一起用吗？能，但要分工</a> <span class="meta">2025-08-19 · Kubernetes</span></li><li><a href="k8s-oomkill-debug.html">Pod 被 OOMKill 了，怎么查是谁的锅</a> <span class="meta">2025-05-20 · Kubernetes</span></li></ul></nav>
 <footer>© TW Legends · www.twlegends.co</footer>
 </main>
 </body>
